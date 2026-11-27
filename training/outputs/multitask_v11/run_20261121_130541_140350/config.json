@@ -1,0 +1,30 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "depth_weight": 1.0,
+  "epochs": 500,
+  "patience": 60,
+  "test_evaluated": false,
+  "validation_retained": 361,
+  "new_retained": 820,
+  "previous_retained": 814,
+  "baseline_train_samples": 1863,
+  "augmented_train_samples": 2683,
+  "data_sha256": {
+    "points1.csv": "57900c0579f1306939b1219eb90ede717ad689132774d644eb1b43ae0f543e89",
+    "points2.csv": "66fbc9615951a44ed45391a67ff42bce4656269885639b1011810f75e1bcb153",
+    "points3.csv": "549d4ce63d8372644e057d6c7b395dfc7fd02272c8a9b760dde9f480e960ecfe",
+    "points4.csv": "8aca3e8080b5c0bf1f623f39a9bf5c8141e379afce536a23d338c8a67dba91f0",
+    "points5.csv": "1044508bd9de93eccefacbd8573b27cffb56ef0de57b47521d9d8218fbe95ec6",
+    "points6.csv": "97b26f7f267c2630b2990975048e0660e4e74612916f37935dbf6718cae5337a",
+    "points7.csv": "8f2375b66ef3505c9033e293474fe91b4219823cc320c7d1aeac048cc9ad102c",
+    "points8.csv": "a278a4af3982adf36a1a3740cbcc2eccde7df8f04dd52e7fc1c06674723662ba"
+  },
+  "groups": {
+    "baseline": "points1-5 + points7",
+    "augmented": "points1-5 + points7 + points8"
+  }
+}

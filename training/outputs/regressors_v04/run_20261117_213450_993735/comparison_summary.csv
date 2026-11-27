@@ -1,0 +1,3 @@
+﻿model,n_neighbors,weights,metric,validation_joint_loss,xy_mean_mm,xy_median_mm,xy_p95_mm,xy_rmse_mm,depth_mae_mm,depth_rmse_mm,depth_p95_mm,within_1mm_pct,within_2mm_pct,position_equal_mean_mm,ring_4.8_7.2_mean_mm,retained_samples,raw_validation_samples,retention_ratio,positions,train_samples,fit_seconds,predict_seconds
+KNN,21.0,distance,euclidean,0.21228187650957187,1.8991504519872575,1.7490430872043743,3.8711985633733113,2.1679067963417795,0.3763445888505088,0.4956978933945831,1.0161837363897046,16.343490304709142,59.0027700831025,1.899461826480862,1.7646528564394433,361.0,500.0,0.722,50.0,1863.0,0.0015403998550027609,0.008434399962425232
+MLP_v03_augmented_3_seed_mean,,,,,1.528,,3.454,,0.245,,,,76.27,1.524,1.31,,,,,,,

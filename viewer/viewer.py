@@ -39,7 +39,7 @@ LETTERS_DIR = DATA_DIR / "letters"
 VERSION = "v1.2.4"
 RECOGNITION_HISTORY_PATH = DATA_DIR / "recognition_history.json"
 # 在这里填入自己的 API Key；不要将填写密钥后的源码公开上传
-DEEPSEEK_API_KEY = ""
+DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 DEEPSEEK_MODEL = "deepseek-flash"
 DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 
@@ -532,11 +532,23 @@ DEFAULT_RECOGNITION_PROMPT = """
 
 1. 按颜色拆笔画：每一种主要线条颜色对应独立的一笔。
    注意抗锯齿可能产生浅色边缘，不应将这些颜色变化误判为新笔画。
-   不同颜色之间没有连笔。
+   不同颜色表示不同笔画；不同笔画之间仍可能接触、
+   相交或共同围成闭合区域，不要凭空补画连接线。
 2. 忽略抖动：忽略线条边缘的弯弯绕绕和不规则毛刺，
    重点观察整体骨架走势。
 3. 全局视角：不要只看局部，
    要将所有笔画组合起来判断整体构成什么字母。
+4. 特别区分 R 和 K：
+   R 通常由左侧竖线、右上方闭合或近似闭合的圈，
+   以及向右下方伸出的斜腿组成。
+   上方的圈可以由不同颜色的笔画共同围成，
+   不要求由同一笔完成；允许因定位误差或抬笔造成小缺口。
+   K 通常由左侧竖线和向右上、右下伸出的两条斜线组成，
+   右侧呈开放的分叉结构，上半部没有围成圈的轮廓。
+   判断时重点观察：右上方线条是否向外绕行，
+   再返回左侧竖线附近，形成包围空白区域的环状结构。
+   不要把抖动产生的小圈或偶然交叉当作 R 的上半圈，
+   也不要仅因 R 的圈存在小缺口就将它判为 K。
 
 【强制验证步骤】
 
@@ -777,7 +789,7 @@ class App:
         self.coords = tk.StringVar(value="X —   Y —   depth — mm")
         self.metrics = tk.StringVar(value="")
         self.pen_text = tk.StringVar(value="PEN UP · 第 1 个字母 / 0 笔")
-        self.model_text = tk.StringVar(value="augmented_seed44.pt / CPU")
+        self.model_text = tk.StringVar(value="tactile_full_v13_seed42.pt / CPU")
         self.record_text = tk.StringVar(value="开始记录")
 
         modebar = ttk.Frame(root, padding=(12, 8, 12, 0))
@@ -1021,7 +1033,7 @@ class App:
     def load(self):
         try:
             from inference import Predictor
-            self.load_events.put(("ok",Predictor(ROOT/"augmented_seed44.pt")))
+            self.load_events.put(("ok",Predictor(ROOT.parent/"training"/"outputs"/"full_v13"/"run_20261121_133705_054016"/"tactile_full_v13_seed42.pt")))
         except Exception as exc:
             self.load_events.put(("error",f"模型加载失败：{exc}"))
 

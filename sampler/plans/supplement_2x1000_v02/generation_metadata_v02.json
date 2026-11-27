@@ -1,0 +1,23 @@
+{
+  "seed": 20261116,
+  "depths_mm": [
+    1.0,
+    1.4,
+    1.8,
+    2.2,
+    2.6,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.5
+  ],
+  "old_positions_excluded": 200,
+  "points_per_group": 1000,
+  "positions_per_group": 100,
+  "train_positions_per_group": 80,
+  "test_positions_per_group": 20,
+  "xy_resolution_mm": 0.1,
+  "diagnostic_presses": 72,
+  "validation": "counts, bounds, contiguous depths, repeats, group disjointness and known-history exclusions passed"
+}

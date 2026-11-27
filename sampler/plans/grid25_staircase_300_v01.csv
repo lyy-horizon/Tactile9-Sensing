@@ -1,4 +1,4 @@
-dx_mm,dy_mm,depth_mm,settle_s,duration_s,repeats
+﻿dx_mm,dy_mm,depth_mm,settle_s,duration_s,repeats
 -9.6,-9.6,0.0,3,6,1
 -9.6,-9.6,0.5,3,6,1
 -9.6,-9.6,1.0,3,6,1

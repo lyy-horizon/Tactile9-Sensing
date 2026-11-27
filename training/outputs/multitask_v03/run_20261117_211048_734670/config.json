@@ -1,0 +1,13 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "depth_weight": 1.0,
+  "epochs": 500,
+  "patience": 60,
+  "test_evaluated": false,
+  "validation_retained": 361,
+  "new_retained": 814
+}

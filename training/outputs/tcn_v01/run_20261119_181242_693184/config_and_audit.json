@@ -1,0 +1,120 @@
+{
+  "version": "tcn_v01",
+  "raw_csv": "training\\data\\raw.csv",
+  "raw_sha256": "b4fdc6ee7e01b4ece1082dc98e75205faf61c23ef0f6c55e3d783b15dd68ba4e",
+  "device": "cpu",
+  "models": [
+    "tcn",
+    "mlp_mean"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 300,
+  "patience": 40,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "depth_weight": 1.0,
+  "sequence_shape": [
+    9,
+    450
+  ],
+  "settling_frames": 150,
+  "holding_frames": 300,
+  "fold_protocol": "5 groups; fold k test=group k, validation=group (k+1)%5, train=remaining 3 groups",
+  "split_sample_counts_before_signal_filter": {
+    "train": 180,
+    "validation": 60,
+    "test": 60
+  },
+  "signal_filter": "holding mean; any channel > baseline + max(6*baseline_SD, 1), and depth > 0",
+  "baseline_source": "raw.csv phase == baseline; pre-experiment calibration frames",
+  "target_note": "depth_mm is nominal platform downward travel, not force or necessarily local silicone indentation",
+  "audit": {
+    "session_id": "run_20261119_162507_385447",
+    "raw_rows": 174639,
+    "raw_sha256": "b4fdc6ee7e01b4ece1082dc98e75205faf61c23ef0f6c55e3d783b15dd68ba4e",
+    "point_segments": 300,
+    "positions": 25,
+    "x_values_mm": [
+      151.3,
+      156.1,
+      160.9,
+      165.7,
+      170.5
+    ],
+    "y_values_mm": [
+      124.5,
+      129.3,
+      134.1,
+      138.9,
+      143.7
+    ],
+    "depth_values_mm": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5000000000000018,
+      3.0000000000000018,
+      3.5000000000000018,
+      4.000000000000002,
+      4.500000000000002,
+      5.000000000000002,
+      5.500000000000002
+    ],
+    "center_x_mm": 160.9,
+    "center_y_mm": 134.1,
+    "phase_counts": {
+      "holding": 90128,
+      "settling": 45139,
+      "unloading": 17293,
+      "loading": 17084,
+      "recovery": 3922,
+      "positioning": 769,
+      "baseline": 154,
+      "transition": 150
+    },
+    "frame_quality_counts": {
+      "valid": 174638,
+      "first_frame": 1
+    }
+  },
+  "baseline_mean": [
+    11.292207792207792,
+    9.564935064935066,
+    7.253246753246753,
+    10.292207792207792,
+    5.038961038961039,
+    6.064935064935065,
+    8.662337662337663,
+    14.337662337662337,
+    13.512987012987013
+  ],
+  "baseline_std": [
+    10.399802238363145,
+    8.891447991265359,
+    6.683861832618804,
+    8.238222192786298,
+    3.633329945821621,
+    4.998921876804678,
+    7.527918216183852,
+    11.591196106500682,
+    11.90498166336509
+  ],
+  "signal_threshold": [
+    62.398813430178876,
+    53.348687947592154,
+    40.10317099571283,
+    49.42933315671779,
+    21.799979674929723,
+    29.993531260828068,
+    45.16750929710311,
+    69.54717663900409,
+    71.42988998019054
+  ],
+  "signal_detectable_total": 213
+}

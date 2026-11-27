@@ -16,6 +16,10 @@ dist/
 *.log
 *.sqlite*
 *.zip
-data/
-outputs/
+/viewer/data/
+/sampler/data/
 calibration.json
+
+~$*
+/firmware/data/
+/sampler/static/*/data/

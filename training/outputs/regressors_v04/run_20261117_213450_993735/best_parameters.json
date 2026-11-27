@@ -1,0 +1,9 @@
+{
+  "parameters": {
+    "n_neighbors": 21,
+    "weights": "distance",
+    "metric": "euclidean"
+  },
+  "validation_joint_loss": 0.21228187650957187,
+  "selection_metric": "standardized_xy_mse + standardized_depth_mse"
+}

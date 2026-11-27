@@ -1,0 +1,7 @@
+training/data/**/*.csv -text
+training/data/*.csv -text
+training/outputs/**/*.csv -text
+*.pt binary
+*.gz binary
+sampler/plans/**/*.csv -text
+sampler/plans/*.csv -text

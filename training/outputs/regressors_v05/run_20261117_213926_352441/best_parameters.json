@@ -1,0 +1,9 @@
+{
+  "parameters": {
+    "alpha": 0.01,
+    "gamma": 0.1,
+    "kernel": "rbf"
+  },
+  "validation_joint_loss": 0.13065602747662497,
+  "selection_metric": "standardized_xy_mse + standardized_depth_mse"
+}

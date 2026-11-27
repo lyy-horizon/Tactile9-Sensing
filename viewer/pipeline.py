@@ -40,9 +40,29 @@ class Contact:
 FIELDS=['pc_time','pc_monotonic_s','seq','t_ms']+[f's{i}_raw' for i in range(1,10)]+[f's{i}_avg' for i in range(1,10)]+['contact_state','pred_x_mm','pred_y_mm','pred_depth_mm','window_size','segment_id','prediction_status']
 
 class Recorder:
-    def __init__(self,folder,metadata):
-        self.path=Path(folder)/dt.datetime.now().strftime('live_%Y%m%d_%H%M%S_%f');self.path.mkdir(parents=True)
-        (self.path/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
+    def __init__(self, folder, metadata):
+
+        # 自动创建 data 文件夹
+        root = Path(folder)
+        root.mkdir(parents=True, exist_ok=True)
+
+        # 自动分配连续编号
+        index = 1
+        while True:
+            run_dir = root / f"run_{index:03d}"
+            try:
+                run_dir.mkdir()
+                break
+            except FileExistsError:
+                index += 1
+
+        self.path = run_dir
+
+        # 保存元数据
+        (self.path / 'metadata.json').write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2),
+            encoding='utf-8'
+        )
         self.q=queue.Queue(20000);self.done=threading.Event();self.error=None
         self.thread=threading.Thread(target=self.run,daemon=True);self.thread.start()
     def put(self,row):

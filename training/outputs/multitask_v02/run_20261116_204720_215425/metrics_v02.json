@@ -1,0 +1,32 @@
+{
+  "best_epoch": 64,
+  "epochs_run": 124,
+  "depth_weight": 0.1,
+  "selection_metric": "validation_joint_standardized_loss",
+  "best_joint_loss": 0.06962064653635025,
+  "reports": {
+    "validation": {
+      "xy_mean_mm": 1.9095284938812256,
+      "xy_median_mm": 1.6935490369796753,
+      "xy_p95_mm": 3.8832292556762695,
+      "xy_rmse_mm": 2.2413487434387207,
+      "depth_mae_mm": 0.3649716377258301,
+      "depth_rmse_mm": 0.4978756904602051,
+      "depth_p95_mm": 1.1248092651367188,
+      "retained_samples": 361,
+      "total_samples": 500,
+      "retention_ratio": 0.722,
+      "positions": 50,
+      "xy_position_equal_mean_mm": 1.938315987586975
+    }
+  },
+  "data_sha256": {
+    "points1.csv": "57900c0579f1306939b1219eb90ede717ad689132774d644eb1b43ae0f543e89",
+    "points2.csv": "66fbc9615951a44ed45391a67ff42bce4656269885639b1011810f75e1bcb153",
+    "points3.csv": "549d4ce63d8372644e057d6c7b395dfc7fd02272c8a9b760dde9f480e960ecfe",
+    "points4.csv": "8aca3e8080b5c0bf1f623f39a9bf5c8141e379afce536a23d338c8a67dba91f0",
+    "points5.csv": "1044508bd9de93eccefacbd8573b27cffb56ef0de57b47521d9d8218fbe95ec6",
+    "points6.csv": "97b26f7f267c2630b2990975048e0660e4e74612916f37935dbf6718cae5337a"
+  },
+  "scope": "Errors are conditional on retained signal samples; original holdout was previously inspected."
+}
