@@ -1,66 +1,114 @@
 # Tactile9 Sensing
 
-[中文](README_CN.md)
+[中文](README_CN.md) · [Experimental media](assets/images/README.md) · [Dataset](training/data/README.md) · [Video releases](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases)
 
-Nine piezoresistive sensors beneath a silicone sheet share the load of a single touch. A neural network decodes this pattern into two surface coordinates and nominal indentation depth. On held-out positions, mean XY error was **1.417 mm** across three seeds, at **71.93%** test-window retention.
+**From nine pressure signals to continuous touch localization and handwritten text.** A 3 × 3 piezoresistive sensor array beneath a soft silicone layer captures spatially coupled responses. A neural network jointly estimates contact coordinates and nominal indentation depth.
 
-## Demonstration
+![Nine-channel tactile sensing system](assets/images/apparatus.jpg)
 
-The Windows viewer follows contact in real time, groups points into strokes and renders each character. The image is an actual saved trace. Optional letter recognition sends the rendered character to an external API on request. Character accuracy has yet to be measured against independent labels.
+| Sensors | Target sampling rate | Held-out mean XY error | Depth MAE |
+|---:|---:|---:|---:|
+| 3 × 3 | 50 Hz | **1.417 mm** | **0.240 mm** |
 
-![Recorded trajectory](assets/demo/preview.png)
+Results are averaged over three random seeds, with 71.93% test-window retention.
 
-![Live recognition interface](assets/images/software/locator_recognition.png)
+## 1. Demonstrations: from touch to text
 
-<!-- After uploading release assets, insert links to hello_world.mp4, live_pressure_position.mp4 and writing_materials.mp4. -->
+### HELLO WORLD handwriting
 
-## Apparatus and acquisition
+The live viewer estimates XY coordinates and indentation depth, separates strokes by contact state, and reconstructs trajectories. An optional external visual recognition service converts rendered letters into text. The letter E below is extracted from the actual recorded demonstration.
 
-A 6 mm Shore A5 silicone sheet covers a 3 × 3 RP-C7.6-LT array with a 2 mm sensitive-edge gap. A printed housing holds the array against an acrylic base. Nine independent voltage dividers feed a 12-bit STM32F103 ADC, scanned sequentially at a nominal 50 frames/s. The modified i3 stage moves a probe to a known XY offset and commands a displacement relative to the reference surface. Labels are in mm. Download the complete CAD folder to preserve component names. The parts were printed on a Bambu Lab X1 Carbon with a 0.4 mm nozzle. The second 3MF contains an A1 preset. [Hardware and print projects](hardware/README.md) · [Pin map and firmware build](firmware/README.md)
+<img src="assets/demo/letter_e.png" alt="Recorded letter E" width="560">
 
-![Nine-channel tactile sensing apparatus](assets/images/apparatus.jpg)
+![HELLO WORLD handwriting animation](assets/demo/hello_world_preview.gif)
 
-[Hardware photographs and acquisition software screenshots](assets/images/README.md)
+[Watch or download full video (80 seconds)](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/hello_world.mp4)
+
+### Real-time contact and position prediction
+
+![Live position prediction](assets/demo/live_pressure_position_preview.gif)
+
+[Watch or download full video (101 seconds)](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/live_pressure_position.mp4)
+
+### Writing with a probe and fingertip
+
+![Probe and fingertip writing](assets/demo/writing_materials_preview.gif)
+
+[Watch or download full video (36 seconds)](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/writing_materials.mp4)
+
+The GIFs are excerpts from the real recordings and play directly in this README. Full MP4s accompany the `media-20261128` release. Letter recognition is demonstrated as an application; accuracy has not been evaluated against an independent labeled set.
+
+## 2. Hardware and acquisition electronics
+
+| Assembled skin | 3 × 3 sensor array |
+|:---:|:---:|
+| <img src="assets/images/assembled_skin.jpg" width="340" alt="Assembly"> | <img src="assets/images/sensor_array.jpg" width="340" alt="Array"> |
+| STM32 acquisition circuit | Sensor numbering and wiring |
+| <img src="assets/images/divider_circuit_detail.jpg" width="340" alt="Voltage dividers"> | <img src="assets/images/sensor_numbering_wiring.jpg" width="340" alt="Numbering"> |
+
+| Component | Specification and function |
+|---|---|
+| Piezoresistive sensors | RP-C7.6-LT, 3 × 3 array, 2 mm sensitive-edge gap |
+| Soft cover | 6 mm silicone, Shore A5 |
+| Mechanical assembly | 3D-printed housing and acrylic base |
+| Electronics | Nine independent voltage dividers, STM32F103, sequential 12-bit ADC scan |
+| Fabrication | Bambu Lab X1 Carbon, 0.4 mm nozzle; second 3MF includes A1 preset |
+
+[CAD and print projects](hardware/README.md) · [Firmware and pin mapping](firmware/README.md) · [All apparatus photos](assets/images/README.md)
+
+## 3. Automated experimental platform
+
+A modified i3 printer serves as an XYZ stage. A spherical probe scans the silicone surface while logging XY offsets, nominal indentation depth and nine sensor responses. An independent displacement–force experiment explores load changes.
+
+| Automated platform | Probe contact | Displacement–force experiment |
+|:---:|:---:|:---:|
+| <img src="assets/images/sampling_contact.jpg" width="230"> | <img src="assets/images/probe_contact_detail.jpg" width="230"> | <img src="assets/images/displacement_force_experiment.jpg" width="230"> |
+
+![Automated sampling software](assets/images/software/xyz_sampler.png)
 
 ```mermaid
 flowchart TD
-  A["XYZ stage"] --> B["Silicone and sensor array"]
-  A --> C["Position and depth labels"]
-  B --> D["STM32 ADC and USB"]
-  D --> E["Window means"]
-  C --> F["Supervised training"]
-  E --> F
-  F --> G["MLP checkpoint"]
-  E --> H["Live inference"]
-  G --> H
-  H --> I["Stroke reconstruction and letter recognition"]
+ A[XYZ stage] --> B[Position and depth labels]
+ A --> C[Silicone and sensor array]
+ C --> D[STM32 nine-channel acquisition]
+ D --> E[Window features and selection]
+ B --> F[Supervised training]
+ E --> F
+ F --> G[Position and depth MLP]
+ E --> H[Live inference]
+ G --> H
+ H --> I[Stroke reconstruction and recognition]
 ```
 
-## Dataset
+## 4. Dataset and sampling design
 
-The eight static sessions contain 5,400 windows at 425 positions. Each window can be traced to its original sensor frames. An independent staircase session contains 174,639 frames across the run, including baseline, motion and 300 measurement segments. Source hashes, coordinates, timing and field definitions accompany the data. [Dataset guide](training/data/README.md)
+Eight static sessions include 5,400 windows at 425 distinct XY positions, with original frames, coordinates, depth and session records preserved. A separate staircase run contains 174,639 frames and 300 measurement segments. Training, validation and testing are split by spatial position.
 
-![Sampling positions](assets/figures/sampling.png)
+![Sampling distribution](assets/figures/sampling.png)
 
-## Methods and results
+[Dataset, frame definitions and split manifest](training/data/README.md)
 
-Nine window means enter a 9–64–32–3 ReLU MLP. A fixed gate compares channel responses with the original grid's zero-depth baseline. Input and target scaling use the original retained training grid. Supplemental measurements expand spatial coverage. The six v11 checkpoints compare training with and without the second supplement across seeds 42–44.
+## 5. Models and experimental results
+
+A 9–64–32–3 ReLU MLP maps nine window means to X, Y and indentation depth. The fixed signal gate uses zero-depth records from the original grid; input and target scaling use retained original-grid training samples. Supplemental measurements expand spatial coverage, evaluated over seeds 42–44.
 
 | Evaluation | Mean XY error | Depth MAE |
 |---|---:|---:|
 | v12 held-out, grid + points7 | 1.498 mm | 0.264 mm |
-| v12 held-out, grid + points7 + points8 | 1.417 mm | 0.240 mm |
-| v13 deployment, all 4,123 accepted windows, training fit | 1.239 mm | 0.208 mm |
+| v12 held-out, grid + points7 + points8 | **1.417 mm** | **0.240 mm** |
+| v13 deployment, all 4,123 retained windows (training fit) | 1.239 mm | 0.208 mm |
 | Staircase, five spatial folds, mean-input MLP | 3.842 mm | 0.624 mm |
 | Staircase, same folds, TCN | 5.068 mm | 0.822 mm |
 
-Both static comparisons reserve points6 for evaluation, including 1,079 accepted test windows at 150 positions. Targeted sampling used development feedback. The first chart below compares models trained before points8. The histograms and depth intervals use the augmented v11 seed-42 checkpoint. [Per-seed holdout metrics](training/outputs/holdout_v12/run_20261121_131011_576758/test_all_models.csv) · [Temporal experiment](training/outputs/tcn_v01/run_20261119_181242_693184)
+Both static comparisons reserve points6 for evaluation (150 positions, 1,079 accepted windows). Targeted sampling used development feedback. The model comparison predates points8; the error histograms and depth intervals use augmented v11 seed-42.
 
 ![Model comparison](assets/figures/models.png)
 
 ![Held-out errors](assets/figures/errors.png)
 
 ![Centre staircase](assets/figures/staircase.png)
+
+[Per-seed metrics](training/outputs/holdout_v12/run_20261121_131011_576758/test_all_models.csv) · [Temporal experiment](training/outputs/tcn_v01/run_20261119_181242_693184)
 
 ## Reproduce
 
@@ -94,7 +142,7 @@ Launch the viewer with `.\.venv\Scripts\python viewer/viewer.py` and select the 
 | [sampler](sampler) | Static and staircase acquisition, CSV plans, timestamp formats |
 | [training/data](training/data) | Source frames, measured windows, sessions and split manifest |
 | [training](training) and [outputs](training/outputs) | Filtering, training, evaluation, checkpoints and predictions |
-| [viewer](viewer) and [assets](assets) | Live application, saved trace, figures and demonstration media |
+| [viewer](viewer) and [assets](assets) | Live application, real-time demonstration media, figures and demonstration media |
 
 ## Reference and citation
 
