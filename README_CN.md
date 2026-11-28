@@ -1,6 +1,6 @@
 # 九通道电子皮肤 | Tactile9 Sensing
 
-[English](README.md) · [完整实验素材](assets/images/README.md) · [数据集](training/data/README.md) · [演示视频发布页](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases)
+[English](README.md) · [完整实验素材](assets/images/README.md) · [数据集](training/data/README.md) · [演示视频发布页](https://github.com/lyy-horizon/Tactile9-Sensing/releases)
 
 **从九路压力信号到连续触觉定位，再到手写文字。** 本项目在柔性硅胶层下布置 3×3 薄膜压敏传感器阵列，利用载荷在相邻传感器之间的空间耦合与神经网络，实现接触位置和名义下压深度的联合推断。
 
@@ -22,19 +22,19 @@
 
 ![HELLO WORLD 手写识别动态展示](assets/demo/hello_world_preview.gif)
 
-[观看或下载完整版视频（80 秒）](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/hello_world.mp4)
+[观看或下载完整版视频（80 秒）](https://github.com/lyy-horizon/Tactile9-Sensing/releases/download/media-20261128/hello_world.mp4)
 
 ### 实时按压与位置预测
 
 ![实时定位动态展示](assets/demo/live_pressure_position_preview.gif)
 
-[观看或下载完整版视频（101 秒）](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/live_pressure_position.mp4)
+[观看或下载完整版视频（101 秒）](https://github.com/lyy-horizon/Tactile9-Sensing/releases/download/media-20261128/live_pressure_position.mp4)
 
 ### 不同书写方式：压头与手指
 
 ![不同书写方式动态展示](assets/demo/writing_materials_preview.gif)
 
-[观看或下载完整版视频（36 秒）](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/writing_materials.mp4)
+[观看或下载完整版视频（36 秒）](https://github.com/lyy-horizon/Tactile9-Sensing/releases/download/media-20261128/writing_materials.mp4)
 
 以上 GIF 为真实视频片段，可直接在 GitHub 首页观看；完整 MP4 随 `media-20261128` Release 发布。字符识别属于应用演示，尚未建立独立标注集评测其准确率。
 
@@ -115,7 +115,7 @@ flowchart TD
 数据和权重随 Git 仓库提供。设备界面使用 Windows 和带 Tk 的 Python。先校验原始数据并重放模型预测。
 
 ```powershell
-git clone https://github.com/yygxdyxn-coder/Tactile9-Sensing.git
+git clone https://github.com/lyy-horizon/Tactile9-Sensing.git
 cd Tactile9-Sensing
 py -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt

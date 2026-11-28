@@ -1,6 +1,6 @@
 # Tactile9 Sensing
 
-[中文](README_CN.md) · [Experimental media](assets/images/README.md) · [Dataset](training/data/README.md) · [Video releases](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases)
+[中文](README_CN.md) · [Experimental media](assets/images/README.md) · [Dataset](training/data/README.md) · [Video releases](https://github.com/lyy-horizon/Tactile9-Sensing/releases)
 
 **From nine pressure signals to continuous touch localization and handwritten text.** A 3 × 3 piezoresistive sensor array beneath a soft silicone layer captures spatially coupled responses. A neural network jointly estimates contact coordinates and nominal indentation depth.
 
@@ -22,19 +22,19 @@ The live viewer estimates XY coordinates and indentation depth, separates stroke
 
 ![HELLO WORLD handwriting animation](assets/demo/hello_world_preview.gif)
 
-[Watch or download full video (80 seconds)](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/hello_world.mp4)
+[Watch or download full video (80 seconds)](https://github.com/lyy-horizon/Tactile9-Sensing/releases/download/media-20261128/hello_world.mp4)
 
 ### Real-time contact and position prediction
 
 ![Live position prediction](assets/demo/live_pressure_position_preview.gif)
 
-[Watch or download full video (101 seconds)](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/live_pressure_position.mp4)
+[Watch or download full video (101 seconds)](https://github.com/lyy-horizon/Tactile9-Sensing/releases/download/media-20261128/live_pressure_position.mp4)
 
 ### Writing with a probe and fingertip
 
 ![Probe and fingertip writing](assets/demo/writing_materials_preview.gif)
 
-[Watch or download full video (36 seconds)](https://github.com/yygxdyxn-coder/Tactile9-Sensing/releases/download/media-20261128/writing_materials.mp4)
+[Watch or download full video (36 seconds)](https://github.com/lyy-horizon/Tactile9-Sensing/releases/download/media-20261128/writing_materials.mp4)
 
 The GIFs are excerpts from the real recordings and play directly in this README. Full MP4s accompany the `media-20261128` release. Letter recognition is demonstrated as an application; accuracy has not been evaluated against an independent labeled set.
 
@@ -115,7 +115,7 @@ Both static comparisons reserve points6 for evaluation (150 positions, 1,079 acc
 The repository includes the data and weights in ordinary Git. Use a Python installation with Tk on Windows for the device interfaces.
 
 ```powershell
-git clone https://github.com/yygxdyxn-coder/Tactile9-Sensing.git
+git clone https://github.com/lyy-horizon/Tactile9-Sensing.git
 cd Tactile9-Sensing
 py -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
