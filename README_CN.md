@@ -10,13 +10,17 @@
 
 ![Recorded trajectory](assets/demo/preview.png)
 
-<!-- HELLO WORLD: insert synchronized device and screen recording here, with GIF, poster and release MP4 link. -->
+![实时识别界面](assets/images/software/locator_recognition.png)
+
+<!-- After uploading release assets, insert links to hello_world.mp4, live_pressure_position.mp4 and writing_materials.mp4. -->
 
 ## 硬件与采集
 
 3×3 的 RP-C7.6-LT 压敏阵列覆盖 6 mm 厚、邵氏硬度 5A 的硅胶层。相邻敏感区边缘相距 2 mm，打印外壳和亚克力底板固定阵列。各通道经独立分压送入 STM32F103，12 位 ADC 顺序扫描，目标帧率 50 Hz。改装 i3 平台控制压头相对阵列中心的 XY 偏移和相对表面的名义下压位移，单位为 mm。下载完整 CAD 目录以保留装配引用。结构件使用 Bambu Lab X1 Carbon、0.4 mm 喷嘴打印，第二个 3MF 保存了 A1 预设。[机械结构与打印配置](hardware/README.md) · [引脚与固件构建](firmware/README.md)
 
-<!-- Insert apparatus photograph here: assets/images/apparatus.jpg -->
+![九通道电子皮肤硬件系统总览](assets/images/apparatus.jpg)
+
+[实物照片与采集软件截图](assets/images/README.md)
 
 ```mermaid
 flowchart TD

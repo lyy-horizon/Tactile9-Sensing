@@ -10,13 +10,17 @@ The Windows viewer follows contact in real time, groups points into strokes and 
 
 ![Recorded trajectory](assets/demo/preview.png)
 
-<!-- HELLO WORLD: insert synchronized device and screen recording here, with GIF, poster and release MP4 link. -->
+![Live recognition interface](assets/images/software/locator_recognition.png)
+
+<!-- After uploading release assets, insert links to hello_world.mp4, live_pressure_position.mp4 and writing_materials.mp4. -->
 
 ## Apparatus and acquisition
 
 A 6 mm Shore A5 silicone sheet covers a 3 × 3 RP-C7.6-LT array with a 2 mm sensitive-edge gap. A printed housing holds the array against an acrylic base. Nine independent voltage dividers feed a 12-bit STM32F103 ADC, scanned sequentially at a nominal 50 frames/s. The modified i3 stage moves a probe to a known XY offset and commands a displacement relative to the reference surface. Labels are in mm. Download the complete CAD folder to preserve component names. The parts were printed on a Bambu Lab X1 Carbon with a 0.4 mm nozzle. The second 3MF contains an A1 preset. [Hardware and print projects](hardware/README.md) · [Pin map and firmware build](firmware/README.md)
 
-<!-- Insert apparatus photograph here: assets/images/apparatus.jpg -->
+![Nine-channel tactile sensing apparatus](assets/images/apparatus.jpg)
+
+[Hardware photographs and acquisition software screenshots](assets/images/README.md)
 
 ```mermaid
 flowchart TD
