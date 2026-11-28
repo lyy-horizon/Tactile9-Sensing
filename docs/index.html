@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>九通道触觉电子皮肤 · 加密课堂展示</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#f7f6ee;color:#294534;font-family:system-ui,"Microsoft YaHei",sans-serif;display:grid;place-items:center;padding:20px}main{width:min(100%,460px);background:#fffdf7;border:1px solid #cbd8be;border-radius:24px;padding:33px;box-shadow:0 16px 65px #344b2918}small{color:#64815a;font-weight:650;letter-spacing:.12em}h1{font-size:29px;margin:12px 0 10px;line-height:1.3}p{font-size:15px;color:#65745f;line-height:1.55}label{display:block;font-weight:650;margin-top:24px}input{width:100%;padding:13px;border:1px solid #b8c9ad;border-radius:9px;background:#fafaf4;font:inherit;margin:7px 0 14px}button{width:100%;padding:13px;background:#365d42;color:#fff;border:0;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}#status{min-height:24px;color:#52684d;margin-bottom:0}#status.error{color:#a43d2d}.leaf{width:52px;height:52px;margin:0 0 12px}</style></head>
+<body><main><svg class="leaf" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 39C12 14 30 7 45 9c0 20-12 33-30 32" fill="#b9d09c" stroke="#52724a" stroke-width="2"/><path d="M9 47c9-16 19-24 29-32" fill="none" stroke="#52724a" stroke-width="2" stroke-linecap="round"/></svg><small>TACTILE9 SENSING</small><h1>九通道触觉电子皮肤</h1><p>课堂展示已加密。请输入分享密码解锁。</p><form id="unlock"><label for="password">访问密码</label><input id="password" type="password" required autocomplete="off" spellcheck="false" autofocus><button id="submit" type="submit">解锁展示</button><p id="status" aria-live="polite"></p></form><p>采用 AES-256-GCM 加密；密码在本设备处理，不会发送到服务器。</p></main>
+<script>
+const form=document.getElementById('unlock'),input=document.getElementById('password'),status=document.getElementById('status'),button=document.getElementById('submit');
+let cached=null;
+form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;status.className='';status.textContent='正在加载和解密展示…';try{
+ if(!globalThis.crypto?.subtle)throw new Error('需要 HTTPS 或支持 Web Crypto 的浏览器。');
+ if(!cached){const response=await fetch('./presentation.enc',{cache:'no-store'});if(!response.ok)throw new Error('无法加载加密文件（HTTP '+response.status+'）。');cached=new Uint8Array(await response.arrayBuffer());if(cached.length<45)throw new Error('加密文件不完整。');}
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:cached.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ let decoded;try{decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:cached.slice(16,28),tagLength:128},key,cached.slice(28));}catch{throw new Error('访问密码错误，或加密文件已损坏。');}
+ input.value='';const content=new TextDecoder('utf-8',{fatal:true}).decode(decoded);document.open();document.write(content);document.close();
+ }catch(err){status.className='error';status.textContent=err.message||'解锁失败，请重试。';button.disabled=false;input.focus();}});
+</script></body></html>
